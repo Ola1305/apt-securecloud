@@ -1,0 +1,1732 @@
+{
+  "metadata": {
+    "timestamp": "2026-08-05T07:33:20.979Z",
+    "latencyRuns": 25,
+    "correctnessRuns": 1,
+    "engine": "TranslationPipeline (engine.js)",
+    "platform": "win32",
+    "nodeVersion": "v24.11.1"
+  },
+  "summary": {
+    "translationScenarios": 33,
+    "passed": 33,
+    "failed": 0,
+    "accuracy": 100,
+    "conflictCases": 9,
+    "conflictsDetected": 9,
+    "conflictsMissed": 0,
+    "detectionRate": 100,
+    "latency": {
+      "mean_ms": 0.0863,
+      "sd_ms": 0.0473
+    },
+    "stageLatency": {
+      "parse": {
+        "mean": 0.0288,
+        "sd": 0.0142
+      },
+      "resolve": {
+        "mean": 0.0118,
+        "sd": 0.0087
+      },
+      "detect": {
+        "mean": 0.0091,
+        "sd": 0.0083
+      },
+      "generate": {
+        "mean": 0.0238,
+        "sd": 0.0111
+      },
+      "validate": {
+        "mean": 0.0141,
+        "sd": 0.0046
+      }
+    },
+    "categoryBreakdown": [
+      {
+        "category": "Identity and Access Management",
+        "total": 8,
+        "passed": 8,
+        "accuracy": "100.0"
+      },
+      {
+        "category": "Network Access Control",
+        "total": 5,
+        "passed": 5,
+        "accuracy": "100.0"
+      },
+      {
+        "category": "Data Access and Classification",
+        "total": 4,
+        "passed": 4,
+        "accuracy": "100.0"
+      },
+      {
+        "category": "Cross-Platform Service-to-Service",
+        "total": 3,
+        "passed": 3,
+        "accuracy": "100.0"
+      },
+      {
+        "category": "Compliance-Driven Audit",
+        "total": 3,
+        "passed": 3,
+        "accuracy": "100.0"
+      },
+      {
+        "category": "Edge Case",
+        "total": 10,
+        "passed": 10,
+        "accuracy": "100.0"
+      }
+    ],
+    "conflictTypeBreakdown": {
+      "Shadow": {
+        "total": 3,
+        "detected": 3
+      },
+      "Conflict": {
+        "total": 3,
+        "detected": 3
+      },
+      "Overpermissive": {
+        "total": 3,
+        "detected": 3
+      }
+    }
+  },
+  "translationResults": [
+    {
+      "id": "IAM-01",
+      "category": "Identity and Access Management",
+      "description": "Read-only access to database snapshots for analyst role",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.2517,
+        "sd_ms": 0.2637,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0634,
+          "resolve": 0.0561,
+          "detect": 0.0482,
+          "generate": 0.0466,
+          "validate": 0.0244
+        },
+        "sds": {
+          "parse": 0.0289,
+          "resolve": 0.1567,
+          "detect": 0.1669,
+          "generate": 0.03,
+          "validate": 0.0141
+        }
+      }
+    },
+    {
+      "id": "IAM-02",
+      "category": "Identity and Access Management",
+      "description": "Administrator full access with MFA and IP restriction on staging servers",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.1558,
+        "sd_ms": 0.0607,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0691,
+          "resolve": 0.0127,
+          "detect": 0.0143,
+          "generate": 0.0387,
+          "validate": 0.0165
+        },
+        "sds": {
+          "parse": 0.0492,
+          "resolve": 0.0061,
+          "detect": 0.011,
+          "generate": 0.0126,
+          "validate": 0.0051
+        }
+      }
+    },
+    {
+      "id": "IAM-03",
+      "category": "Identity and Access Management",
+      "description": "Deny EC2 termination for developer role",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.1415,
+        "sd_ms": 0.0278,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0503,
+          "resolve": 0.0163,
+          "detect": 0.0103,
+          "generate": 0.0315,
+          "validate": 0.0262
+        },
+        "sds": {
+          "parse": 0.0169,
+          "resolve": 0.0059,
+          "detect": 0.0059,
+          "generate": 0.0096,
+          "validate": 0.0191
+        }
+      }
+    },
+    {
+      "id": "IAM-04",
+      "category": "Identity and Access Management",
+      "description": "Time-bounded developer access to staging",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.2159,
+        "sd_ms": 0.0806,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0648,
+          "resolve": 0.0213,
+          "detect": 0.0275,
+          "generate": 0.0692,
+          "validate": 0.025
+        },
+        "sds": {
+          "parse": 0.0223,
+          "resolve": 0.0097,
+          "detect": 0.0606,
+          "generate": 0.0505,
+          "validate": 0.0072
+        }
+      }
+    },
+    {
+      "id": "IAM-05",
+      "category": "Identity and Access Management",
+      "description": "Compliance auditor read-only access to log archives with MFA",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0751,
+        "sd_ms": 0.0144,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0263,
+          "resolve": 0.0082,
+          "detect": 0.0061,
+          "generate": 0.0203,
+          "validate": 0.0112
+        },
+        "sds": {
+          "parse": 0.006,
+          "resolve": 0.002,
+          "detect": 0.0008,
+          "generate": 0.0054,
+          "validate": 0.0045
+        }
+      }
+    },
+    {
+      "id": "IAM-06",
+      "category": "Identity and Access Management",
+      "description": "Service account with data:write permission but no MFA (should trigger overpermissive)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 1,
+      "conflictsActual": 1,
+      "conflictTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0711,
+        "sd_ms": 0.0479,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.026,
+          "resolve": 0.0069,
+          "detect": 0.0061,
+          "generate": 0.0157,
+          "validate": 0.0126
+        },
+        "sds": {
+          "parse": 0.0419,
+          "resolve": 0.0019,
+          "detect": 0.0024,
+          "generate": 0.0039,
+          "validate": 0.0084
+        }
+      }
+    },
+    {
+      "id": "IAM-07",
+      "category": "Identity and Access Management",
+      "description": "Conditional delete with MFA requirement (should not trigger overpermissive)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0788,
+        "sd_ms": 0.0381,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0217,
+          "resolve": 0.0103,
+          "detect": 0.0072,
+          "generate": 0.0207,
+          "validate": 0.0146
+        },
+        "sds": {
+          "parse": 0.0081,
+          "resolve": 0.0084,
+          "detect": 0.0077,
+          "generate": 0.0131,
+          "validate": 0.0183
+        }
+      }
+    },
+    {
+      "id": "IAM-08",
+      "category": "Identity and Access Management",
+      "description": "Wildcard action grant (should trigger high-severity overpermissive)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 1,
+      "conflictsActual": 1,
+      "conflictTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0658,
+        "sd_ms": 0.0267,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0165,
+          "resolve": 0.0092,
+          "detect": 0.0059,
+          "generate": 0.0201,
+          "validate": 0.0109
+        },
+        "sds": {
+          "parse": 0.0085,
+          "resolve": 0.0074,
+          "detect": 0.0039,
+          "generate": 0.0103,
+          "validate": 0.0051
+        }
+      }
+    },
+    {
+      "id": "NET-01",
+      "category": "Network Access Control",
+      "description": "External service API gateway access with IP restriction",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0865,
+        "sd_ms": 0.0323,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0312,
+          "resolve": 0.0083,
+          "detect": 0.0059,
+          "generate": 0.0224,
+          "validate": 0.0133
+        },
+        "sds": {
+          "parse": 0.0217,
+          "resolve": 0.0039,
+          "detect": 0.004,
+          "generate": 0.0102,
+          "validate": 0.0068
+        }
+      }
+    },
+    {
+      "id": "NET-02",
+      "category": "Network Access Control",
+      "description": "Deny all management operations on API gateway",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0785,
+        "sd_ms": 0.0558,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0175,
+          "resolve": 0.0091,
+          "detect": 0.0067,
+          "generate": 0.0283,
+          "validate": 0.0134
+        },
+        "sds": {
+          "parse": 0.0078,
+          "resolve": 0.0062,
+          "detect": 0.006,
+          "generate": 0.0504,
+          "validate": 0.0078
+        }
+      }
+    },
+    {
+      "id": "NET-03",
+      "category": "Network Access Control",
+      "description": "Internal subnet communication via database replication port",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0672,
+        "sd_ms": 0.0131,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0198,
+          "resolve": 0.0082,
+          "detect": 0.0057,
+          "generate": 0.0181,
+          "validate": 0.0122
+        },
+        "sds": {
+          "parse": 0.0087,
+          "resolve": 0.0046,
+          "detect": 0.0036,
+          "generate": 0.0057,
+          "validate": 0.0056
+        }
+      }
+    },
+    {
+      "id": "NET-04",
+      "category": "Network Access Control",
+      "description": "Deny all external access except whitelisted IPs",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0897,
+        "sd_ms": 0.0368,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0262,
+          "resolve": 0.0096,
+          "detect": 0.0068,
+          "generate": 0.0237,
+          "validate": 0.0184
+        },
+        "sds": {
+          "parse": 0.009,
+          "resolve": 0.0053,
+          "detect": 0.0039,
+          "generate": 0.0093,
+          "validate": 0.0236
+        }
+      }
+    },
+    {
+      "id": "NET-05",
+      "category": "Network Access Control",
+      "description": "Allow and deny same network operation (should trigger CONFLICT)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 1,
+      "conflictsActual": 1,
+      "conflictTypes": [
+        "CONFLICT"
+      ],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.072,
+        "sd_ms": 0.0205,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0213,
+          "resolve": 0.01,
+          "detect": 0.0091,
+          "generate": 0.0164,
+          "validate": 0.0113
+        },
+        "sds": {
+          "parse": 0.0089,
+          "resolve": 0.0058,
+          "detect": 0.0075,
+          "generate": 0.0052,
+          "validate": 0.0047
+        }
+      }
+    },
+    {
+      "id": "DAT-01",
+      "category": "Data Access and Classification",
+      "description": "Read-only access to storage buckets for backup operator",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.1028,
+        "sd_ms": 0.0386,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0301,
+          "resolve": 0.0144,
+          "detect": 0.0092,
+          "generate": 0.0302,
+          "validate": 0.0151
+        },
+        "sds": {
+          "parse": 0.015,
+          "resolve": 0.0084,
+          "detect": 0.0062,
+          "generate": 0.023,
+          "validate": 0.0076
+        }
+      }
+    },
+    {
+      "id": "DAT-02",
+      "category": "Data Access and Classification",
+      "description": "Deny modification of audit logs",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0679,
+        "sd_ms": 0.0245,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0179,
+          "resolve": 0.0088,
+          "detect": 0.0068,
+          "generate": 0.0191,
+          "validate": 0.0126
+        },
+        "sds": {
+          "parse": 0.006,
+          "resolve": 0.0057,
+          "detect": 0.0067,
+          "generate": 0.0088,
+          "validate": 0.0117
+        }
+      }
+    },
+    {
+      "id": "DAT-03",
+      "category": "Data Access and Classification",
+      "description": "Allow backup write to storage with MFA",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0808,
+        "sd_ms": 0.0679,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0232,
+          "resolve": 0.0077,
+          "detect": 0.007,
+          "generate": 0.0304,
+          "validate": 0.0096
+        },
+        "sds": {
+          "parse": 0.0106,
+          "resolve": 0.0048,
+          "detect": 0.0061,
+          "generate": 0.063,
+          "validate": 0.0016
+        }
+      }
+    },
+    {
+      "id": "DAT-04",
+      "category": "Data Access and Classification",
+      "description": "Deny data:delete without MFA on log archives (should trigger overpermissive for allow+delete w/o MFA)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 1,
+      "conflictsActual": 1,
+      "conflictTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.07,
+        "sd_ms": 0.0252,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0212,
+          "resolve": 0.0096,
+          "detect": 0.0074,
+          "generate": 0.0147,
+          "validate": 0.0135
+        },
+        "sds": {
+          "parse": 0.0077,
+          "resolve": 0.0077,
+          "detect": 0.0065,
+          "generate": 0.0031,
+          "validate": 0.0141
+        }
+      }
+    },
+    {
+      "id": "XPL-01",
+      "category": "Cross-Platform Service-to-Service",
+      "description": "Cross-cloud storage replication access",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0841,
+        "sd_ms": 0.0303,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0231,
+          "resolve": 0.0127,
+          "detect": 0.0083,
+          "generate": 0.021,
+          "validate": 0.0137
+        },
+        "sds": {
+          "parse": 0.0102,
+          "resolve": 0.0112,
+          "detect": 0.0079,
+          "generate": 0.0084,
+          "validate": 0.008
+        }
+      }
+    },
+    {
+      "id": "XPL-02",
+      "category": "Cross-Platform Service-to-Service",
+      "description": "API gateway cross-cloud routing with invoke permission",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0723,
+        "sd_ms": 0.0488,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0182,
+          "resolve": 0.0071,
+          "detect": 0.0051,
+          "generate": 0.0188,
+          "validate": 0.0192
+        },
+        "sds": {
+          "parse": 0.0061,
+          "resolve": 0.0031,
+          "detect": 0.003,
+          "generate": 0.0096,
+          "validate": 0.048
+        }
+      }
+    },
+    {
+      "id": "XPL-03",
+      "category": "Cross-Platform Service-to-Service",
+      "description": "Service mesh auth with unsupported operation type (edge case — should produce output but action mapping may be null)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.1097,
+        "sd_ms": 0.0745,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0264,
+          "resolve": 0.0122,
+          "detect": 0.0129,
+          "generate": 0.0327,
+          "validate": 0.0205
+        },
+        "sds": {
+          "parse": 0.0107,
+          "resolve": 0.0085,
+          "detect": 0.0172,
+          "generate": 0.0366,
+          "validate": 0.0212
+        }
+      }
+    },
+    {
+      "id": "CMP-01",
+      "category": "Compliance-Driven Audit",
+      "description": "SOC 2 audit trail preservation — read-only access to logs",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0854,
+        "sd_ms": 0.0627,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0405,
+          "resolve": 0.0082,
+          "detect": 0.006,
+          "generate": 0.0174,
+          "validate": 0.0101
+        },
+        "sds": {
+          "parse": 0.0542,
+          "resolve": 0.0038,
+          "detect": 0.0054,
+          "generate": 0.0107,
+          "validate": 0.0043
+        }
+      }
+    },
+    {
+      "id": "CMP-02",
+      "category": "Compliance-Driven Audit",
+      "description": "NDPR data residency — restrict access to regional IPs only",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0699,
+        "sd_ms": 0.0157,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0228,
+          "resolve": 0.0079,
+          "detect": 0.0055,
+          "generate": 0.0172,
+          "validate": 0.0132
+        },
+        "sds": {
+          "parse": 0.0063,
+          "resolve": 0.0022,
+          "detect": 0.0028,
+          "generate": 0.0049,
+          "validate": 0.0067
+        }
+      }
+    },
+    {
+      "id": "CMP-03",
+      "category": "Compliance-Driven Audit",
+      "description": "ISO 27001 access review — full CRUD on log archives for review",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.067,
+        "sd_ms": 0.0209,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.022,
+          "resolve": 0.0102,
+          "detect": 0.0056,
+          "generate": 0.017,
+          "validate": 0.0092
+        },
+        "sds": {
+          "parse": 0.0086,
+          "resolve": 0.0102,
+          "detect": 0.0038,
+          "generate": 0.0071,
+          "validate": 0.0012
+        }
+      }
+    },
+    {
+      "id": "EDGE-01",
+      "category": "Edge Case",
+      "description": "Resource not in registry (unknown resource name)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0733,
+        "sd_ms": 0.0449,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0155,
+          "resolve": 0.0141,
+          "detect": 0.0063,
+          "generate": 0.0241,
+          "validate": 0.0103
+        },
+        "sds": {
+          "parse": 0.007,
+          "resolve": 0.012,
+          "detect": 0.0057,
+          "generate": 0.0417,
+          "validate": 0.0048
+        }
+      }
+    },
+    {
+      "id": "EDGE-02",
+      "category": "Edge Case",
+      "description": "Empty conditions block (no IP, no MFA, no time)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.067,
+        "sd_ms": 0.0261,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0195,
+          "resolve": 0.0084,
+          "detect": 0.0052,
+          "generate": 0.0172,
+          "validate": 0.0132
+        },
+        "sds": {
+          "parse": 0.0101,
+          "resolve": 0.0027,
+          "detect": 0.0016,
+          "generate": 0.0102,
+          "validate": 0.008
+        }
+      }
+    },
+    {
+      "id": "EDGE-03",
+      "category": "Edge Case",
+      "description": "Malformed PSL — missing actions block entirely",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "Correctly null (parse failure)"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "Correctly null (parse failure)"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "Correctly null (parse failure)"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": true,
+      "pipelineSuccess": false,
+      "latency": {
+        "mean_ms": 0,
+        "sd_ms": 0,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {},
+        "sds": {}
+      }
+    },
+    {
+      "id": "EDGE-04",
+      "category": "Edge Case",
+      "description": "Unsupported operation type with no action mapping",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0646,
+        "sd_ms": 0.0205,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0214,
+          "resolve": 0.008,
+          "detect": 0.0053,
+          "generate": 0.0158,
+          "validate": 0.0106
+        },
+        "sds": {
+          "parse": 0.014,
+          "resolve": 0.0027,
+          "detect": 0.0019,
+          "generate": 0.0058,
+          "validate": 0.0039
+        }
+      }
+    },
+    {
+      "id": "EDGE-05",
+      "category": "Edge Case",
+      "description": "Many rules — 6 operations with mixed allow/deny to stress pairwise conflict detection",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 2,
+      "conflictsActual": 2,
+      "conflictTypes": [
+        "CONFLICT",
+        "OVERPERMISSIVE"
+      ],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.1103,
+        "sd_ms": 0.0749,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0418,
+          "resolve": 0.0164,
+          "detect": 0.0114,
+          "generate": 0.0254,
+          "validate": 0.012
+        },
+        "sds": {
+          "parse": 0.0592,
+          "resolve": 0.0271,
+          "detect": 0.0078,
+          "generate": 0.0139,
+          "validate": 0.0032
+        }
+      }
+    },
+    {
+      "id": "EDGE-06",
+      "category": "Edge Case",
+      "description": "Multi-resource policy — 2 resources × 3 operations: AWS should produce 3 statements (engine generates per-rule, not per-rule-per-resource)",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.067,
+        "sd_ms": 0.0154,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0251,
+          "resolve": 0.0068,
+          "detect": 0.0049,
+          "generate": 0.0174,
+          "validate": 0.0095
+        },
+        "sds": {
+          "parse": 0.0107,
+          "resolve": 0.0007,
+          "detect": 0.0009,
+          "generate": 0.0064,
+          "validate": 0.0006
+        }
+      }
+    },
+    {
+      "id": "EDGE-07",
+      "category": "Edge Case",
+      "description": "IPv6 source IP address — iptables should use ip6tables-style -s for IPv6 CIDR",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0741,
+        "sd_ms": 0.0361,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0258,
+          "resolve": 0.0098,
+          "detect": 0.0058,
+          "generate": 0.0165,
+          "validate": 0.0112
+        },
+        "sds": {
+          "parse": 0.0217,
+          "resolve": 0.0062,
+          "detect": 0.0049,
+          "generate": 0.0105,
+          "validate": 0.0068
+        }
+      }
+    },
+    {
+      "id": "EDGE-08",
+      "category": "Edge Case",
+      "description": "Policy with time_range condition — AWS should produce DateGreaterThan/DateLessThan",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0701,
+        "sd_ms": 0.0192,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.0252,
+          "resolve": 0.0075,
+          "detect": 0.0058,
+          "generate": 0.0163,
+          "validate": 0.0124
+        },
+        "sds": {
+          "parse": 0.0144,
+          "resolve": 0.0031,
+          "detect": 0.0039,
+          "generate": 0.0061,
+          "validate": 0.0068
+        }
+      }
+    },
+    {
+      "id": "EDGE-09",
+      "category": "Edge Case",
+      "description": "Full wildcard action \"*\" (not scoped like \"compute:*\") — should trigger overpermissive",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "All AWS checks passed"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "All Azure checks passed"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "All iptables checks passed"
+      },
+      "conflictsExpected": 1,
+      "conflictsActual": 1,
+      "conflictTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "expectParseFailure": false,
+      "pipelineSuccess": true,
+      "latency": {
+        "mean_ms": 0.0614,
+        "sd_ms": 0.0229,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {
+          "parse": 0.018,
+          "resolve": 0.0104,
+          "detect": 0.0053,
+          "generate": 0.015,
+          "validate": 0.0098
+        },
+        "sds": {
+          "parse": 0.0083,
+          "resolve": 0.01,
+          "detect": 0.0038,
+          "generate": 0.0072,
+          "validate": 0.0035
+        }
+      }
+    },
+    {
+      "id": "EDGE-10",
+      "category": "Edge Case",
+      "description": "Malformed PSL — missing subjects and resources entirely",
+      "pass": true,
+      "awsCheck": {
+        "pass": true,
+        "details": "Correctly null (parse failure)"
+      },
+      "azureCheck": {
+        "pass": true,
+        "details": "Correctly null (parse failure)"
+      },
+      "iptablesCheck": {
+        "pass": true,
+        "details": "Correctly null (parse failure)"
+      },
+      "conflictsExpected": 0,
+      "conflictsActual": 0,
+      "conflictTypes": [],
+      "expectParseFailure": true,
+      "pipelineSuccess": false,
+      "latency": {
+        "mean_ms": 0,
+        "sd_ms": 0,
+        "runs": 25
+      },
+      "stageLatency": {
+        "means": {},
+        "sds": {}
+      }
+    }
+  ],
+  "conflictResults": [
+    {
+      "id": "CONF-S1",
+      "type": "Shadow",
+      "description": "Duplicate allow-read rule on same resource",
+      "expectedTypes": [
+        "SHADOW"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "SHADOW"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "SHADOW",
+          "severity": "medium",
+          "message": "Shadow policy: Rule 2 (allow \"data:read\") is shadowed by earlier Rule 1 with identical scope."
+        }
+      ]
+    },
+    {
+      "id": "CONF-S2",
+      "type": "Shadow",
+      "description": "Redundant deny rule after identical deny",
+      "expectedTypes": [
+        "SHADOW"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "SHADOW"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "SHADOW",
+          "severity": "medium",
+          "message": "Shadow policy: Rule 2 (deny \"data:delete\") is shadowed by earlier Rule 1 with identical scope."
+        }
+      ]
+    },
+    {
+      "id": "CONF-S3",
+      "type": "Shadow",
+      "description": "Identical network allow rule duplicated",
+      "expectedTypes": [
+        "SHADOW"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "SHADOW"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "SHADOW",
+          "severity": "medium",
+          "message": "Shadow policy: Rule 2 (allow \"api:invoke\") is shadowed by earlier Rule 1 with identical scope."
+        }
+      ]
+    },
+    {
+      "id": "CONF-C1",
+      "type": "Conflict",
+      "description": "Allow and deny same data:read operation",
+      "expectedTypes": [
+        "CONFLICT"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "CONFLICT"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "CONFLICT",
+          "severity": "high",
+          "message": "Conflicting rules: Rule 1 allows \"data:read\" while Rule 2 denys the same operation."
+        }
+      ]
+    },
+    {
+      "id": "CONF-C2",
+      "type": "Conflict",
+      "description": "Allow and deny same compute:start operation",
+      "expectedTypes": [
+        "CONFLICT"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "CONFLICT"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "CONFLICT",
+          "severity": "high",
+          "message": "Conflicting rules: Rule 1 allows \"compute:start\" while Rule 2 denys the same operation."
+        }
+      ]
+    },
+    {
+      "id": "CONF-C3",
+      "type": "Conflict",
+      "description": "Allow and deny same api:invoke action",
+      "expectedTypes": [
+        "CONFLICT"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "CONFLICT"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "CONFLICT",
+          "severity": "high",
+          "message": "Conflicting rules: Rule 1 allows \"api:invoke\" while Rule 2 denys the same operation."
+        }
+      ]
+    },
+    {
+      "id": "CONF-O1",
+      "type": "Overpermissive",
+      "description": "Wildcard (*) action grant without any conditions",
+      "expectedTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "OVERPERMISSIVE",
+          "severity": "high",
+          "message": "Overpermissive rule: Rule 1 grants wildcard \"compute:*\" access, violating least-privilege principles."
+        }
+      ]
+    },
+    {
+      "id": "CONF-O2",
+      "type": "Overpermissive",
+      "description": "Delete permission without MFA requirement",
+      "expectedTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "OVERPERMISSIVE",
+          "severity": "medium",
+          "message": "Rule 1 allows destructive operation \"data:delete\" without MFA requirement. Consider adding mfa_required: true."
+        }
+      ]
+    },
+    {
+      "id": "CONF-O3",
+      "type": "Overpermissive",
+      "description": "Terminate permission without MFA — partial condition overlap (MFA present but false)",
+      "expectedTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "expectedCount": 1,
+      "actualTypes": [
+        "OVERPERMISSIVE"
+      ],
+      "actualCount": 1,
+      "detected": true,
+      "conflictDetails": [
+        {
+          "type": "OVERPERMISSIVE",
+          "severity": "medium",
+          "message": "Rule 1 allows destructive operation \"compute:terminate\" without MFA requirement. Consider adding mfa_required: true."
+        }
+      ]
+    }
+  ]
+}

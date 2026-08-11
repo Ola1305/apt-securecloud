@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APT SecureCloud — Automated Policy Translation for Hybrid Cloud Security</title>
+    <meta name="description"
+        content="Automated Policy Translation framework for hybrid cloud security. Translate high-level security policies to AWS IAM, Azure Policy, and iptables configurations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect width="28" height="28" rx="6" fill="url(#brandGrad)" />
+                    <path d="M8 20L14 8L20 20H8Z" stroke="white" stroke-width="2" fill="none" />
+                    <circle cx="14" cy="16" r="2" fill="white" />
+                    <defs>
+                        <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28">
+                            <stop stop-color="#6366f1" />
+                            <stop offset="1" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-text">APT <span class="brand-accent">SecureCloud</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-page="editor">Policy Editor</a>
+            <a href="#" class="nav-link" data-page="results">Translation Results</a>
+            <a href="#" class="nav-link" data-page="audit">Audit Log</a>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <main class="page active" id="page-dashboard">
+        <div class="page-header">
+            <h1>Dashboard</h1>
+            <p class="page-subtitle">Automated Policy Translation Framework — Overview</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-translations">0</span>
+                    <span class="stat-label">Translations Completed</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2">
+                        <path
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6m6 0h6m-6 0V9a2 2 0 012-2h2a2 2 0 012 2v10m6 0v-4a2 2 0 00-2-2h-2a2 2 0 00-2 2v4" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-accuracy">—</span>
+                    <span class="stat-label">Translation Accuracy</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-conflicts">0</span>
+                    <span class="stat-label">Conflicts Detected</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-latency">—</span>
+                    <span class="stat-label">Avg. Latency (ms)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3 class="card-title">Supported Platforms</h3>
+                <div class="platform-list">
+                    <div class="platform-item">
+                        <div class="platform-badge aws">AWS</div>
+                        <div>
+                            <strong>Amazon Web Services IAM</strong>
+                            <p>JSON policy documents for IAM users, groups, and roles</p>
+                        </div>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-badge azure">Azure</div>
+                        <div>
+                            <strong>Microsoft Azure Policy</strong>
+                            <p>Policy definitions with deny and audit effects</p>
+                        </div>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-badge iptables">IPT</div>
+                        <div>
+                            <strong>Linux iptables</strong>
+                            <p>Firewall rule sets in iptables-restore format</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Translation Pipeline</h3>
+                <div class="pipeline">
+                    <div class="pipeline-stage"><span class="stage-num">1</span><span>Parse</span></div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-stage"><span class="stage-num">2</span><span>Resolve</span></div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-stage"><span class="stage-num">3</span><span>Detect</span></div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-stage"><span class="stage-num">4</span><span>Generate</span></div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-stage"><span class="stage-num">5</span><span>Validate</span></div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-stage"><span class="stage-num">6</span><span>Deploy</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">Recent Translations</h3>
+            <div class="empty-state" id="recent-empty">
+                <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M19.5 14.25v-2.625a3.375 3.375 0 013.375-3.375h1.5A3.375 3.375 0 0127.75 11.625v2.625m-16.5 0h21m-21 0v16.5a2.25 2.25 0 002.25 2.25h16.5a2.25 2.25 0 002.25-2.25v-16.5" />
+                </svg>
+                <p>No translations yet. Go to the <a href="#" data-page="editor" class="link">Policy Editor</a> to
+                    create your first translation.</p>
+            </div>
+            <div id="recent-list" class="recent-list" style="display:none;"></div>
+        </div>
+    </main>
+
+    <!-- Policy Editor Page -->
+    <main class="page" id="page-editor">
+        <div class="page-header">
+            <h1>Policy Editor</h1>
+            <p class="page-subtitle">Define high-level security policies using the Policy Specification Language (PSL)
+            </p>
+        </div>
+        <div class="editor-layout">
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <h3>PSL Policy (YAML)</h3>
+                    <div class="panel-actions">
+                        <select id="sample-selector" class="select-input">
+                            <option value="">Load Sample Policy...</option>
+                            <option value="data-analyst-readonly">Data Analyst Read-Only Access</option>
+                            <option value="admin-full-access">Admin Full Access with MFA</option>
+                            <option value="network-restrict">Network Traffic Restriction</option>
+                            <option value="dev-staging-access">Developer Staging Access</option>
+                            <option value="compliance-audit">Compliance Audit Policy</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea id="policy-input" class="code-editor" spellcheck="false" placeholder="# Enter your PSL policy in YAML format
+# Example:
+policy:
+  id: pol-001
+  name: Data Analyst Read-Only
+  version: '1.0'
+  author: Security Team
+  effective_date: '2025-01-01'
+  compliance:
+    - ISO 27001
+    - NIST CSF
+  
+  subjects:
+    - role: data-analyst
+    
+  resources:
+    - type: database
+      name: production-db-snapshots
+      
+  actions:
+    - effect: allow
+      operations:
+        - data:read
+    - effect: deny
+      operations:
+        - data:write
+        - data:delete
+        
+  conditions:
+    time_range:
+      start: '08:00'
+      end: '18:00'
+      timezone: WAT
+    source_ip:
+      - 10.0.0.0/8
+    mfa_required: true"></textarea>
+            </div>
+            <div class="controls-panel">
+                <h3>Translation Settings</h3>
+                <div class="control-group">
+                    <label>Target Platforms</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" id="target-aws" checked> AWS IAM</label>
+                        <label class="checkbox-label"><input type="checkbox" id="target-azure" checked> Azure
+                            Policy</label>
+                        <label class="checkbox-label"><input type="checkbox" id="target-iptables" checked> Linux
+                            iptables</label>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Conflict Detection</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" id="detect-shadow" checked> Shadow
+                            Policies</label>
+                        <label class="checkbox-label"><input type="checkbox" id="detect-conflict" checked> Conflicting
+                            Rules</label>
+                        <label class="checkbox-label"><input type="checkbox" id="detect-overperm" checked>
+                            Overpermissive Rules</label>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Validation Level</label>
+                    <select id="validation-level" class="select-input">
+                        <option value="strict">Strict (Schema + Semantic)</option>
+                        <option value="standard" selected>Standard (Schema Only)</option>
+                        <option value="relaxed">Relaxed (Syntax Only)</option>
+                    </select>
+                </div>
+                <button id="btn-translate" class="btn btn-primary btn-lg">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Translate Policy
+                </button>
+                <button id="btn-clear" class="btn btn-secondary">Clear Editor</button>
+                <div id="editor-status" class="status-msg" style="display:none;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Translation Results Page -->
+    <main class="page" id="page-results">
+        <div class="page-header">
+            <h1>Translation Results</h1>
+            <p class="page-subtitle">Generated platform-specific enforcement configurations</p>
+        </div>
+        <div id="results-empty" class="card">
+            <div class="empty-state">
+                <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5" />
+                </svg>
+                <p>No translation results available. Use the <a href="#" data-page="editor" class="link">Policy
+                        Editor</a> to translate a policy first.</p>
+            </div>
+        </div>
+        <div id="results-content" style="display:none;">
+            <div class="results-summary card" id="results-summary"></div>
+            <div class="conflict-report card" id="conflict-report" style="display:none;"></div>
+            <div class="results-tabs">
+                <button class="tab-btn active" data-tab="aws">AWS IAM Policy</button>
+                <button class="tab-btn" data-tab="azure">Azure Policy Definition</button>
+                <button class="tab-btn" data-tab="iptables">iptables Rules</button>
+            </div>
+            <div class="tab-content active" id="tab-aws">
+                <div class="code-output-header">
+                    <span>AWS IAM JSON Policy Document</span>
+                    <button class="btn btn-sm" onclick="copyToClipboard('aws-output')">Copy</button>
+                </div>
+                <pre class="code-output" id="aws-output"></pre>
+            </div>
+            <div class="tab-content" id="tab-azure">
+                <div class="code-output-header">
+                    <span>Azure Policy Definition JSON</span>
+                    <button class="btn btn-sm" onclick="copyToClipboard('azure-output')">Copy</button>
+                </div>
+                <pre class="code-output" id="azure-output"></pre>
+            </div>
+            <div class="tab-content" id="tab-iptables">
+                <div class="code-output-header">
+                    <span>Linux iptables Rule Set</span>
+                    <button class="btn btn-sm" onclick="copyToClipboard('iptables-output')">Copy</button>
+                </div>
+                <pre class="code-output" id="iptables-output"></pre>
+            </div>
+        </div>
+    </main>
+
+    <!-- Audit Log Page -->
+    <main class="page" id="page-audit">
+        <div class="page-header">
+            <h1>Audit Log</h1>
+            <p class="page-subtitle">Translation decision trail and compliance verification records</p>
+        </div>
+        <div class="card">
+            <div class="audit-controls">
+                <select id="audit-filter" class="select-input">
+                    <option value="all">All Events</option>
+                    <option value="translation">Translations</option>
+                    <option value="conflict">Conflicts</option>
+                    <option value="validation">Validations</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="btn-export-audit">Export Log (JSON)</button>
+            </div>
+            <div id="audit-empty" class="empty-state">
+                <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M9 12h6m-6 4h6m2-5a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h5.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V13z" />
+                </svg>
+                <p>No audit entries yet. Audit records are created automatically when policies are translated.</p>
+            </div>
+            <div id="audit-list" class="audit-list" style="display:none;"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <span>APT SecureCloud v1.0 — Automated Policy Translation for Hybrid Cloud Security</span>
+            <span>B.Sc. Cybersecurity Research Project — Osun State University © 2026</span>
+        </div>
+    </footer>
+
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
