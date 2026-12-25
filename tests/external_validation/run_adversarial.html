@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>APT Adversarial Negative-Case Tests</title>
+</head>
+<body>
+    <pre id="output"></pre>
+    
+    <!-- Load the engine -->
+    <script src="../../engine.js"></script>
+    <script src="adversarial-negatives.js"></script>
+    
+    <script>
+        const output = document.getElementById('output');
+        function log(msg) {
+            output.textContent += msg + '\n';
+        }
+
+        log("=== ADVERSARIAL NEGATIVE-CASE PRECISION TEST ===");
+        log("Expected outcome for ALL cases: 0 conflicts detected.\n");
+
+        let totalPassed = 0;
+        let totalFailed = 0;
+        const results = [];
+
+        ADVERSARIAL_NEGATIVES.forEach(tc => {
+            try {
+                const ast = PSLParser.parse(tc.psl);
+                const resolved = SemanticResolver.resolve(ast);
+                const conflicts = ConflictDetector.detect(resolved, tc.detectOptions);
+                
+                const actualCount = conflicts.length;
+                const passed = (actualCount === tc.expectedConflicts);
+                
+                const status = passed ? 'PASS' : 'FAIL';
+                if (passed) totalPassed++; else totalFailed++;
+                
+                const actualTypes = conflicts.map(c => c.type);
+                
+                results.push({
+                    id: tc.id,
+                    category: tc.category,
+                    description: tc.description,
+                    expected: tc.expectedConflicts,
+                    actual: actualCount,
+                    actualTypes: actualTypes,
+                    passed: passed
+                });
+                
+                log(`[${status}] ${tc.id} (${tc.category}): ${tc.description}`);
+                log(`       Expected: ${tc.expectedConflicts} | Actual: ${actualCount}${actualTypes.length > 0 ? ' [' + actualTypes.join(', ') + ']' : ''}`);
+                
+                if (!passed) {
+                    log(`       >>> UNEXPECTED: ${JSON.stringify(conflicts, null, 2)}`);
+                }
+                log('');
+                
+            } catch (e) {
+                totalFailed++;
+                log(`[ERROR] ${tc.id}: ${e.message}\n`);
+                results.push({
+                    id: tc.id,
+                    category: tc.category,
+                    description: tc.description,
+                    expected: tc.expectedConflicts,
+                    actual: -1,
+                    error: e.message,
+                    passed: false
+                });
+            }
+        });
+
+        log("=== SUMMARY ===");
+        log(`Total: ${ADVERSARIAL_NEGATIVES.length} | Passed: ${totalPassed} | Failed: ${totalFailed}`);
+        log(`False positive rate: ${totalFailed}/${ADVERSARIAL_NEGATIVES.length}`);
+        log("\n[DONE]");
+        
+        log("\n=== JSON RESULTS ===");
+        log(JSON.stringify(results, null, 2));
+    </script>
+</body>
+</html>

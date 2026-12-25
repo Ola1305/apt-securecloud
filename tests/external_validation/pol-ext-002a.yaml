@@ -1,0 +1,15 @@
+policy:
+  id: pol-ext-002a
+  name: Alice Storage Object Admin
+  version: '1.0'
+  subjects:
+    - role: alice-storage-admin
+  resources:
+    - type: storage
+      name: project_a
+  actions:
+    - effect: allow
+      operations:
+        - data:write
+        - data:delete
+  conditions: {}

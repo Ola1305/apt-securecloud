@@ -1,0 +1,20 @@
+Scenario ID,Category,Method,Action Tested,Test Description,Expected,Actual,Match
+DAT-01,Data Access,Simulator,s3:GetObject,GetObject on test bucket (should succeed),Allowed,Allowed,Yes
+DAT-01,Data Access,Simulator,s3:PutObject,PutObject on test bucket (implicitly denied — not in policy),Denied,Denied,Yes
+DAT-01,Data Access,Simulator,s3:DeleteObject,DeleteObject on test bucket (explicitly denied),Denied,Denied,Yes
+DAT-01,Data Access,Live Attach,s3:get_object,Live get_object (expected Allowed),Allowed,Allowed,Yes
+DAT-01,Data Access,Live Attach,s3:delete_object,Live delete_object (expected Denied),Denied,Denied,Yes
+DAT-02,Data Access,Simulator,s3:PutObject,PutObject (explicitly denied),Denied,Denied,Yes
+DAT-02,Data Access,Simulator,s3:DeleteObject,DeleteObject (explicitly denied),Denied,Denied,Yes
+DAT-02,Data Access,Simulator,s3:GetObject,GetObject (implicitly denied — no allow statement),Denied,Denied,Yes
+DAT-02,Data Access,Live Attach,s3:put_object,Live put_object (expected Denied),Denied,Denied,Yes
+DAT-02,Data Access,Live Attach,s3:delete_object,Live delete_object (expected Denied),Denied,Denied,Yes
+IAM-03,IAM,Simulator,ec2:TerminateInstances,TerminateInstances (explicitly denied),Denied,Denied,Yes
+IAM-04,IAM,Simulator,s3:GetObject,GetObject within time window + valid IP (should allow),Allowed,Denied,NO — MISMATCH
+IAM-04,IAM,Simulator,s3:GetObject,GetObject outside time window (should deny),Denied,Denied,Yes
+IAM-04,IAM,Simulator,s3:DeleteObject,DeleteObject within time window (explicitly denied),Denied,Denied,Yes
+IAM-05,IAM,Simulator,s3:GetObject,GetObject with MFA + valid IP (should allow),Allowed,Allowed,Yes
+IAM-05,IAM,Simulator,s3:GetObject,GetObject without MFA (should deny),Denied,Denied,Yes
+IAM-05,IAM,Simulator,s3:PutObject,PutObject with MFA (explicitly denied),Denied,Denied,Yes
+IAM-07,IAM,Simulator,s3:DeleteObject,DeleteObject with MFA + valid IP (should allow),Allowed,Allowed,Yes
+IAM-07,IAM,Simulator,s3:DeleteObject,DeleteObject without MFA (should deny),Denied,Denied,Yes

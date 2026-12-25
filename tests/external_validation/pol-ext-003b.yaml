@@ -1,0 +1,15 @@
+policy:
+  id: pol-ext-003b
+  name: Alice Instance Admin - Project 2 Only
+  version: '1.0'
+  subjects:
+    - role: alice-instance-admin
+  resources:
+    - type: compute
+      name: project_2
+  actions:
+    - effect: allow
+      operations:
+        - compute:create
+        - compute:terminate
+  conditions: {}

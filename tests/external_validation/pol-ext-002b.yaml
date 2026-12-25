@@ -1,0 +1,21 @@
+policy:
+  id: pol-ext-002b
+  name: Data Uploaders Group - Creator Only
+  version: '1.0'
+  subjects:
+    - role: data-uploaders-group
+      members:
+        - jane
+        - harry
+        - bob
+  resources:
+    - type: storage
+      name: project_a
+  actions:
+    - effect: allow
+      operations:
+        - data:write
+    - effect: deny
+      operations:
+        - data:delete
+  conditions: {}

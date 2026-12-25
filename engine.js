@@ -430,6 +430,9 @@ const ConflictDetector = {
         if (options.detectOverperm !== false) {
             this._detectOverpermissive(rules, resolvedPolicy.conditions, conflicts);
         }
+        if (options.detectCrossLayer !== false) {
+            this._detectCrossLayer(resolvedPolicy, conflicts);
+        }
 
         return conflicts;
     },
@@ -490,6 +493,53 @@ const ConflictDetector = {
                 }
             }
         });
+    },
+
+    _detectCrossLayer(resolvedPolicy, conflicts) {
+        const rules = resolvedPolicy.rules || [];
+        const resources = resolvedPolicy.resources || [];
+        if (rules.length < 2 || resources.length === 0) return;
+
+        // Collect identity/service-layer allow rules (non-network:* operations)
+        const iamAllows = [];
+        // Collect network-layer blocking rules (network:deny or deny network:allow)
+        const netBlocks = [];
+
+        rules.forEach((rule, idx) => {
+            const op = rule.operation || '';
+            if (rule.effect === 'allow' && !op.startsWith('network:')) {
+                iamAllows.push({ idx, rule });
+            } else if (op === 'network:deny' || (rule.effect === 'deny' && op === 'network:allow')) {
+                netBlocks.push({ idx, rule });
+            }
+        });
+
+        if (iamAllows.length === 0 || netBlocks.length === 0) return;
+
+        // Check resolved (ip, protocol, port) endpoints where IAM allows access while iptables drops traffic
+        const reported = new Set();
+        resources.forEach(res => {
+            const ipt = res.platform && res.platform.iptables;
+            if (!ipt) return;
+            const endpointKey = `${ipt.ip || '0.0.0.0/0'}:${ipt.protocol || 'tcp'}/${ipt.port || '*'}`;
+            iamAllows.forEach(ia => {
+                netBlocks.forEach(nb => {
+                    const pairKey = `${ia.idx}:${nb.idx}:${endpointKey}`;
+                    if (reported.has(pairKey)) return;
+                    reported.add(pairKey);
+                    const awsActs = (ia.rule.platformActions && ia.rule.platformActions.aws)
+                        ? ia.rule.platformActions.aws.join(', ')
+                        : ia.rule.operation;
+                    conflicts.push({
+                        type: 'CROSS_LAYER_CONFLICT',
+                        severity: 'high',
+                        message: `Cross-layer conflict on ${endpointKey}: Rule ${ia.idx + 1} permits identity-layer "${ia.rule.operation}" (${awsActs}) while Rule ${nb.idx + 1} (${nb.rule.effect} "${nb.rule.operation}") emits an iptables DROP blocking traffic to ${endpointKey}.`,
+                        rules: [ia.idx, nb.idx],
+                        endpoint: endpointKey
+                    });
+                });
+            });
+        });
     }
 };
 
@@ -512,7 +562,7 @@ const AWSGenerator = {
             };
 
             // Add conditions
-            const condition = this._buildCondition(resolvedPolicy.conditions);
+            const condition = this._buildCondition(resolvedPolicy.conditions, resolvedPolicy.metadata.effectiveDate);
             if (Object.keys(condition).length > 0) {
                 statement.Condition = condition;
             }
@@ -526,14 +576,32 @@ const AWSGenerator = {
         };
     },
 
-    _buildCondition(conditions) {
+    _toIsoTimestamp(timeVal, effectiveDate) {
+        const raw = String(timeVal || '').trim();
+        // Already full ISO 8601 date-time
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(raw)) {
+            return raw;
+        }
+        const datePrefix = (effectiveDate && /^\d{4}-\d{2}-\d{2}$/.test(String(effectiveDate)))
+            ? String(effectiveDate)
+            : new Date().toISOString().split('T')[0];
+        if (/^\d{2}:\d{2}$/.test(raw)) {
+            return `${datePrefix}T${raw}:00Z`;
+        }
+        if (/^\d{2}:\d{2}:\d{2}$/.test(raw)) {
+            return `${datePrefix}T${raw}Z`;
+        }
+        return raw;
+    },
+
+    _buildCondition(conditions, effectiveDate) {
         const cond = {};
         if (!conditions) return cond;
 
         if (conditions.time_range) {
             const tr = conditions.time_range;
-            cond.DateGreaterThan = { 'aws:CurrentTime': `${tr.start || '00:00'}` };
-            cond.DateLessThan = { 'aws:CurrentTime': `${tr.end || '23:59'}` };
+            cond.DateGreaterThan = { 'aws:CurrentTime': this._toIsoTimestamp(tr.start || '00:00', effectiveDate) };
+            cond.DateLessThan = { 'aws:CurrentTime': this._toIsoTimestamp(tr.end || '23:59', effectiveDate) };
         }
 
         if (conditions.source_ip) {
@@ -957,7 +1025,8 @@ const TranslationPipeline = {
             result.conflicts = ConflictDetector.detect(resolved, {
                 detectShadow: options.detectShadow !== false,
                 detectConflict: options.detectConflict !== false,
-                detectOverperm: options.detectOverperm !== false
+                detectOverperm: options.detectOverperm !== false,
+                detectCrossLayer: options.detectCrossLayer !== false
             });
             if (result.conflicts.length > 0) {
                 result.conflicts.forEach(c => {

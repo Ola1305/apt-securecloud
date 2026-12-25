@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>APT Tests</title>
+</head>
+<body>
+    <pre id="output"></pre>
+    
+    <!-- Load the engine -->
+    <script src="../../engine.js"></script>
+    
+    <script>
+        const output = document.getElementById('output');
+        function log(msg) {
+            output.textContent += msg + '\n';
+        }
+
+        // Hardcode the YAML contents to avoid fetching/CORS issues in file:// protocol
+        const yaml1b = `policy:
+  id: pol-ext-001b
+  name: Alice Publisher Access - Topic Level Only
+  version: '1.0'
+  subjects:
+    - role: alice-publisher
+  resources:
+    - type: messaging
+      name: project_a/topic_a
+  actions:
+    - effect: allow
+      operations:
+        - data:write
+  conditions: {}`;
+
+        const yaml2a = `policy:
+  id: pol-ext-002a
+  name: Alice Storage Object Admin
+  version: '1.0'
+  subjects:
+    - role: alice-storage-admin
+  resources:
+    - type: storage
+      name: project_a
+  actions:
+    - effect: allow
+      operations:
+        - data:write
+        - data:delete
+  conditions: {}`;
+
+        const yaml2b = `policy:
+  id: pol-ext-002b
+  name: Data Uploaders Group - Creator Only
+  version: '1.0'
+  subjects:
+    - role: data-uploaders-group
+      members:
+        - jane
+        - harry
+        - bob
+  resources:
+    - type: storage
+      name: project_a
+  actions:
+    - effect: allow
+      operations:
+        - data:write
+    - effect: deny
+      operations:
+        - data:delete
+  conditions: {}`;
+
+        const yaml3b = `policy:
+  id: pol-ext-003b
+  name: Alice Instance Admin - Project 2 Only
+  version: '1.0'
+  subjects:
+    - role: alice-instance-admin
+  resources:
+    - type: compute
+      name: project_2
+  actions:
+    - effect: allow
+      operations:
+        - compute:create
+        - compute:terminate
+  conditions: {}`;
+
+        try {
+            log("=== Scenario E1 ===");
+            const ast1b = PSLParser.parse(yaml1b);
+            const res1b = SemanticResolver.resolve(ast1b);
+            const aws1b = AWSGenerator.generate(res1b);
+            log("E1b AWS IAM:\n" + JSON.stringify(aws1b, null, 2));
+
+            log("\n=== Scenario E2 ===");
+            const ast2a = PSLParser.parse(yaml2a);
+            const res2a = SemanticResolver.resolve(ast2a);
+            const ast2b = PSLParser.parse(yaml2b);
+            const res2b = SemanticResolver.resolve(ast2b);
+
+            const combined = {
+                metadata: res2a.metadata,
+                subjects: [...res2a.subjects, ...res2b.subjects],
+                resources: [...res2a.resources, ...res2b.resources],
+                rules: [...res2a.rules, ...res2b.rules],
+                conditions: res2a.conditions
+            };
+
+            const conflicts = ConflictDetector.detect(combined, {
+                detectShadow: true,
+                detectConflict: true,
+                detectOverperm: true
+            });
+            log("E2 Conflicts:\n" + JSON.stringify(conflicts, null, 2));
+            log("E2b AWS IAM:\n" + JSON.stringify(AWSGenerator.generate(res2b), null, 2));
+
+            log("\n=== Scenario E3 ===");
+            const ast3b = PSLParser.parse(yaml3b);
+            const res3b = SemanticResolver.resolve(ast3b);
+            const aws3b = AWSGenerator.generate(res3b);
+            log("E3b AWS IAM:\n" + JSON.stringify(aws3b, null, 2));
+
+            log("\n[DONE]");
+        } catch (e) {
+            log("ERROR: " + e.message);
+        }
+    </script>
+</body>
+</html>

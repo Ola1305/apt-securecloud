@@ -1,0 +1,123 @@
+﻿{
+  "crossLayer": {
+    "TP": 6,
+    "FP": 0,
+    "FN": 0,
+    "TN": 6,
+    "details": [
+      {
+        "id": "XL-P1",
+        "expected": true,
+        "detected": true,
+        "count": 1,
+        "sampleMsg": "Cross-layer conflict on 10.0.1.0/24:tcp/3306: Rule 1 permits identity-layer \"data:read\" (s3:GetObject, rds:DescribeDBSnapshots, rds:DownloadDBLogFilePortion) while Rule 2 (deny \"network:allow\") emits an iptables DROP blocking traffic to 10.0.1.0/24:tcp/3306."
+      },
+      {
+        "id": "XL-P2",
+        "expected": true,
+        "detected": true,
+        "count": 1,
+        "sampleMsg": "Cross-layer conflict on 10.0.3.0/24:tcp/443: Rule 1 permits identity-layer \"api:invoke\" (execute-api:Invoke) while Rule 2 (deny \"network:deny\") emits an iptables DROP blocking traffic to 10.0.3.0/24:tcp/443."
+      },
+      {
+        "id": "XL-P3",
+        "expected": true,
+        "detected": true,
+        "count": 1,
+        "sampleMsg": "Cross-layer conflict on 10.0.2.0/24:tcp/22: Rule 1 permits identity-layer \"compute:start\" (ec2:StartInstances) while Rule 2 (deny \"network:deny\") emits an iptables DROP blocking traffic to 10.0.2.0/24:tcp/22."
+      },
+      {
+        "id": "XL-P4",
+        "expected": true,
+        "detected": true,
+        "count": 1,
+        "sampleMsg": "Cross-layer conflict on 10.0.4.0/24:tcp/443: Rule 1 permits identity-layer \"data:read\" (s3:GetObject, rds:DescribeDBSnapshots, rds:DownloadDBLogFilePortion) while Rule 2 (deny \"network:allow\") emits an iptables DROP blocking traffic to 10.0.4.0/24:tcp/443."
+      },
+      {
+        "id": "XL-P5",
+        "expected": true,
+        "detected": true,
+        "count": 1,
+        "sampleMsg": "Cross-layer conflict on 10.0.5.0/24:tcp/443: Rule 1 permits identity-layer \"data:list\" (s3:ListBucket, rds:DescribeDBSnapshots) while Rule 2 (deny \"network:deny\") emits an iptables DROP blocking traffic to 10.0.5.0/24:tcp/443."
+      },
+      {
+        "id": "XL-P6",
+        "expected": true,
+        "detected": true,
+        "count": 2,
+        "sampleMsg": "Cross-layer conflict on 10.0.1.0/24:tcp/3306: Rule 1 permits identity-layer \"data:read\" (s3:GetObject, rds:DescribeDBSnapshots, rds:DownloadDBLogFilePortion) while Rule 2 (deny \"network:deny\") emits an iptables DROP blocking traffic to 10.0.1.0/24:tcp/3306."
+      },
+      {
+        "id": "XL-N1",
+        "expected": false,
+        "detected": false,
+        "count": 0,
+        "sampleMsg": "none"
+      },
+      {
+        "id": "XL-N2",
+        "expected": false,
+        "detected": false,
+        "count": 0,
+        "sampleMsg": "none"
+      },
+      {
+        "id": "XL-N3",
+        "expected": false,
+        "detected": false,
+        "count": 0,
+        "sampleMsg": "none"
+      },
+      {
+        "id": "XL-N4",
+        "expected": false,
+        "detected": false,
+        "count": 0,
+        "sampleMsg": "none"
+      },
+      {
+        "id": "XL-N5",
+        "expected": false,
+        "detected": false,
+        "count": 0,
+        "sampleMsg": "none"
+      },
+      {
+        "id": "XL-N6",
+        "expected": false,
+        "detected": false,
+        "count": 0,
+        "sampleMsg": "none"
+      }
+    ]
+  },
+  "regression": {
+    "primary33": "33/33",
+    "primaryFailed": [],
+    "conflict9": "9/9",
+    "adversarial15ZeroAlerts": "15/15"
+  },
+  "iam04LocalUnitFix": {
+    "DateGreaterThan": {
+      "aws:CurrentTime": "2026-12-24T07:00:00Z"
+    },
+    "DateLessThan": {
+      "aws:CurrentTime": "2026-12-24T22:00:00Z"
+    },
+    "iso8601RegexPass": true
+  },
+  "e3DetectorAudit": {
+    "awsResource": "arn:aws:*:*:*:project_2/*",
+    "conflictsRaisedWhenDetectorInvoked": [
+      {
+        "type": "OVERPERMISSIVE",
+        "severity": "medium",
+        "message": "Rule 2 allows destructive operation \"compute:terminate\" without MFA requirement. Consider adding mfa_required: true.",
+        "rules": [
+          1
+        ]
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,16 @@
+policy:
+  id: pol-ext-001a
+  name: Bob Editor Access - Project Level
+  version: '1.0'
+  subjects:
+    - role: bob-editor
+  resources:
+    - type: messaging
+      name: project_a
+  actions:
+    - effect: allow
+      operations:
+        - data:read
+        - data:write
+        - data:delete
+  conditions: {}

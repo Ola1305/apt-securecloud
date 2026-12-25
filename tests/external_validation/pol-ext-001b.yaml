@@ -1,0 +1,14 @@
+policy:
+  id: pol-ext-001b
+  name: Alice Publisher Access - Topic Level Only
+  version: '1.0'
+  subjects:
+    - role: alice-publisher
+  resources:
+    - type: messaging
+      name: project_a/topic_a
+  actions:
+    - effect: allow
+      operations:
+        - data:write
+  conditions: {}

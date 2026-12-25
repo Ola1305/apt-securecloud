@@ -1,0 +1,14 @@
+policy:
+  id: pol-ext-003a
+  name: Bob Network Admin - Org Root
+  version: '1.0'
+  subjects:
+    - role: bob-network-admin
+  resources:
+    - type: network
+      name: example-org
+  actions:
+    - effect: allow
+      operations:
+        - network:configure
+  conditions: {}

@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "APTpoliam041",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::{BUCKET}",
+        "arn:aws:s3:::{BUCKET}/*"
+      ],
+      "Condition": {
+        "DateGreaterThan": {
+          "aws:CurrentTime": "07:00"
+        },
+        "DateLessThan": {
+          "aws:CurrentTime": "22:00"
+        },
+        "IpAddress": {
+          "aws:SourceIp": "10.0.0.0/8"
+        }
+      }
+    },
+    {
+      "Sid": "APTpoliam042",
+      "Effect": "Deny",
+      "Action": [
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::{BUCKET}/*",
+      "Condition": {
+        "DateGreaterThan": {
+          "aws:CurrentTime": "07:00"
+        },
+        "DateLessThan": {
+          "aws:CurrentTime": "22:00"
+        },
+        "IpAddress": {
+          "aws:SourceIp": "10.0.0.0/8"
+        }
+      }
+    }
+  ]
+}

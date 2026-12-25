@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head><title>APT Full Regression & Cross-Layer Verification</title></head>
+<body>
+<pre id="out"></pre>
+<script src="../../engine.js"></script>
+<script src="../../test-scenarios/scenarios.js"></script>
+<script src="../../test-scenarios/conflict-scenarios.js"></script>
+<script src="../external_validation/adversarial-negatives.js"></script>
+<script src="cross-layer-tests.js"></script>
+<script>
+const out = document.getElementById('out');
+const log = s => { out.textContent += s + '\n'; };
+
+// 1. Cross-Layer Suite (12 cases: 6 pos, 6 neg)
+let xlTP = 0, xlFP = 0, xlFN = 0, xlTN = 0;
+const xlDetails = [];
+CROSS_LAYER_TESTS.forEach(tc => {
+  const r = TranslationPipeline.translate(tc.psl, { detectCrossLayer: true });
+  const xlFound = r.conflicts.filter(c => c.type === 'CROSS_LAYER_CONFLICT');
+  const detected = xlFound.length > 0;
+  if (tc.expectedCrossLayer && detected) xlTP++;
+  else if (tc.expectedCrossLayer && !detected) xlFN++;
+  else if (!tc.expectedCrossLayer && detected) xlFP++;
+  else xlTN++;
+  xlDetails.push({
+    id: tc.id,
+    expected: tc.expectedCrossLayer,
+    detected: detected,
+    count: xlFound.length,
+    sampleMsg: xlFound[0] ? xlFound[0].message : 'none'
+  });
+});
+
+// 2. Regression: Primary 33 scenarios
+let primPass = 0, primFail = [];
+SCENARIOS.forEach(s => {
+  const r = TranslationPipeline.translate(s.psl);
+  if (s.expectParseFailure) {
+    if (!r.success) primPass++; else primFail.push(s.id);
+  } else {
+    const ok = r.success && r.aws && r.azure && r.iptables && (r.conflicts.length >= s.expectedConflicts);
+    if (ok) primPass++; else primFail.push(s.id);
+  }
+});
+
+// 3. Regression: Primary 9 conflict cases
+let confPass = 0;
+CONFLICT_SCENARIOS.forEach(s => {
+  const r = TranslationPipeline.translate(s.psl);
+  const types = r.conflicts.map(c => c.type);
+  if (s.expectedDetection.types.every(t => types.includes(t))) confPass++;
+});
+
+// 4. Regression: 15 adversarial negatives
+let advZero = 0;
+ADVERSARIAL_NEGATIVES.forEach(tc => {
+  const ast = PSLParser.parse(tc.psl);
+  const res = SemanticResolver.resolve(ast);
+  const c = ConflictDetector.detect(res, Object.assign({}, tc.detectOptions, { detectCrossLayer: false }));
+  if (c.length === 0) advZero++;
+});
+
+// 5. Local unit check of IAM-04 ISO 8601 fix
+const iam04 = SCENARIOS.find(s => s.id === 'IAM-04');
+const iam04Res = TranslationPipeline.translate(iam04.psl);
+const iam04Cond = iam04Res.aws.Statement[0].Condition;
+
+// 6. Audit E3 pol-ext-003b with ConflictDetector explicitly enabled
+const yaml3b = `policy:
+  id: pol-ext-003b
+  name: Alice Instance Admin - Project 2 Only
+  version: '1.0'
+  subjects:
+    - role: alice-instance-admin
+  resources:
+    - type: compute
+      name: project_2
+  actions:
+    - effect: allow
+      operations:
+        - compute:create
+        - compute:terminate
+  conditions: {}`;
+const e3Full = TranslationPipeline.translate(yaml3b);
+
+log(JSON.stringify({
+  crossLayer: { TP: xlTP, FP: xlFP, FN: xlFN, TN: xlTN, details: xlDetails },
+  regression: {
+    primary33: `${primPass}/${SCENARIOS.length}`,
+    primaryFailed: primFail,
+    conflict9: `${confPass}/${CONFLICT_SCENARIOS.length}`,
+    adversarial15ZeroAlerts: `${advZero}/${ADVERSARIAL_NEGATIVES.length}`
+  },
+  iam04LocalUnitFix: {
+    DateGreaterThan: iam04Cond.DateGreaterThan,
+    DateLessThan: iam04Cond.DateLessThan,
+    iso8601RegexPass: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(iam04Cond.DateGreaterThan['aws:CurrentTime'])
+                      && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(iam04Cond.DateLessThan['aws:CurrentTime'])
+  },
+  e3DetectorAudit: {
+    awsResource: e3Full.aws.Statement[0].Resource,
+    conflictsRaisedWhenDetectorInvoked: e3Full.conflicts
+  }
+}, null, 2));
+</script>
+</body>
+</html>
