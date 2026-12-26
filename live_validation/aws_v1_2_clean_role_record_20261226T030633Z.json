@@ -1,0 +1,131 @@
+{
+  "start_utc": "2026-12-26T03:06:33Z",
+  "end_utc": "2026-12-26T03:10:07Z",
+  "git_commit": "1e76ca03f44a00243f4e0d8d0ccf8339c29f9c30",
+  "python_version": "3.13.14",
+  "boto3_version": "1.45.8",
+  "profile": "apt-sandbox",
+  "region": "us-east-1",
+  "account": "[redacted]",
+  "bucket": "[redacted]",
+  "runner_ip": "[redacted]/32",
+  "clean_role_name": "APT-Clean-Test-Role",
+  "disposable_key": "apt-clean-20261226T030633Z-fa48a37c.txt",
+  "matched": 8,
+  "total": 9,
+  "rows": [
+    [
+      "2A",
+      "IAM-04",
+      "Live Attach (Clean Role)",
+      "s3:get_object",
+      "Exact RFC1918 10.0.0.0/8 blocks public runner IP inside valid UTC window",
+      "Denied",
+      "Denied",
+      "AccessDenied",
+      "Yes"
+    ],
+    [
+      "2B-1",
+      "IAM-04",
+      "Live Attach (Clean Role)",
+      "s3:get_object",
+      "GetObject inside live UTC window (2026-12-26T03:06:08Z to 2026-12-26T03:09:08Z) with runner /32 IP",
+      "Allowed",
+      "Allowed",
+      "HTTP_200",
+      "Yes"
+    ],
+    [
+      "2B-2",
+      "IAM-04",
+      "Live Attach (Clean Role)",
+      "s3:delete_object",
+      "DeleteObject inside live UTC window (explicitly denied by IAM-04)",
+      "Denied",
+      "Denied",
+      "AccessDenied",
+      "Yes"
+    ],
+    [
+      "2B-3",
+      "IAM-04",
+      "Live Attach (Clean Role)",
+      "s3:get_object",
+      "GetObject after live UTC window expiry (2026-12-26T03:09:08Z + 15s)",
+      "Denied",
+      "Denied",
+      "AccessDenied",
+      "Yes"
+    ],
+    [
+      "2C-1",
+      "DAT-02",
+      "Live Attach (Clean Role)",
+      "s3:get_object",
+      "Allow-path GetObject on disposable object alongside DAT-02 Deny policy",
+      "Allowed",
+      "Allowed",
+      "HTTP_200",
+      "Yes"
+    ],
+    [
+      "2C-2",
+      "DAT-02",
+      "Live Attach (Clean Role)",
+      "s3:put_object",
+      "Explicit Deny PutObject overriding scoped companion Allow on disposable object",
+      "Denied",
+      "Denied",
+      "AccessDenied",
+      "Yes"
+    ],
+    [
+      "2C-3",
+      "DAT-02",
+      "Live Attach (Clean Role)",
+      "s3:delete_object",
+      "Explicit Deny DeleteObject overriding scoped companion Allow on disposable object",
+      "Denied",
+      "Denied",
+      "AccessDenied",
+      "Yes"
+    ],
+    [
+      "2D-1",
+      "IAM-03",
+      "Live Attach (Clean Role)",
+      "ec2:DescribeInstances",
+      "Allow-path read-only DescribeInstances alongside IAM-03 Deny policy",
+      "Allowed",
+      "Allowed",
+      "HTTP_200",
+      "Yes"
+    ],
+    [
+      "2D-2",
+      "IAM-03",
+      "Live Attach (Clean Role)",
+      "ec2:TerminateInstances (DryRun)",
+      "Explicit Deny TerminateInstances (DryRun=True on nonexistent ID) overriding companion Allow",
+      "Denied",
+      "Error (InvalidInstanceID.Malformed)",
+      "InvalidInstanceID.Malformed",
+      "NO \u2014 MISMATCH"
+    ]
+  ],
+  "cleanup": {
+    "inline_policies_deleted": [
+      "apt-clean-iam04-rfc1918",
+      "apt-clean-iam04-live-window",
+      "apt-clean-dat02-deny",
+      "apt-clean-dat02-companion",
+      "apt-clean-iam03-deny",
+      "apt-clean-iam03-companion"
+    ],
+    "clean_role_deleted_verified": true,
+    "disposable_object_deleted_verified": true,
+    "existing_testfile_untouched": true,
+    "existing_apt_test_role_untouched": true
+  }
+}

@@ -1,0 +1,22 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: IPv6 Source Restriction
+# ID: pol-edge-07
+# Generated: 2026-12-26T03:19:59.868Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -s 2001:db8::/32 -d 10.0.3.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 1: allow api:invoke" -j ACCEPT
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

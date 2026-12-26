@@ -1,0 +1,22 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: Wildcard Admin Grant
+# ID: pol-iam-08
+# Generated: 2026-12-26T03:19:59.860Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -d 10.0.2.0/24 -p tcp --dport 22 -m comment --comment "APT Rule 1: allow compute:*" -j ACCEPT
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

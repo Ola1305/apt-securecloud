@@ -1,0 +1,23 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: Cross-Cloud Storage Replication
+# ID: pol-xpl-01
+# Generated: 2026-12-26T03:19:59.865Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -s 10.0.0.0/8 -d 10.0.4.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 1: allow data:read" -j ACCEPT
+-A INPUT -s 10.0.0.0/8 -d 10.0.4.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 2: allow data:write" -j ACCEPT
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

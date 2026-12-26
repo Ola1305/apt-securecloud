@@ -1,0 +1,25 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: API Gateway External Access
+# ID: pol-net-01
+# Generated: 2026-12-26T03:19:59.860Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -s 203.0.113.0/24 -d 10.0.3.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 1: allow api:invoke" -j ACCEPT
+-A INPUT -s 198.51.100.0/24 -d 10.0.3.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 1: allow api:invoke" -j ACCEPT
+-A INPUT -s 203.0.113.0/24 -d 10.0.3.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 2: deny api:manage" -j DROP
+-A INPUT -s 198.51.100.0/24 -d 10.0.3.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 2: deny api:manage" -j DROP
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

@@ -1,0 +1,25 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: NDPR Regional Restriction
+# ID: pol-cmp-02
+# Generated: 2026-12-26T03:19:59.865Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -s 41.58.0.0/16 -d 10.0.1.0/24 -p tcp --dport 3306 -m comment --comment "APT Rule 1: allow data:read" -j ACCEPT
+-A INPUT -s 41.75.0.0/16 -d 10.0.1.0/24 -p tcp --dport 3306 -m comment --comment "APT Rule 1: allow data:read" -j ACCEPT
+-A INPUT -s 41.58.0.0/16 -d 10.0.1.0/24 -p tcp --dport 3306 -m comment --comment "APT Rule 2: allow data:write" -j ACCEPT
+-A INPUT -s 41.75.0.0/16 -d 10.0.1.0/24 -p tcp --dport 3306 -m comment --comment "APT Rule 2: allow data:write" -j ACCEPT
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

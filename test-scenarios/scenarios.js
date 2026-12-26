@@ -1,7 +1,7 @@
 /**
  * scenarios.js — Translation Test Scenarios for the APT Framework
  *
- * Each scenario defines a PSL input and independently-derived expected outputs
+ * Each scenario defines a PSL input and researcher-authored expected outputs
  * for AWS IAM, Azure Policy, and iptables. Expected values are derived from:
  *
  *   AWS IAM:  https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html

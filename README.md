@@ -1,6 +1,6 @@
 # APT SecureCloud — Cross-Domain Security Policy Translation for Hybrid Cloud Environments
 
-**APT SecureCloud** (`v1.1.1`) is a zero-dependency, client-side web application and compiler-inspired pipeline that translates a unified YAML-based **Policy Specification Language (PSL)** into native enforcement configurations for:
+**APT SecureCloud** (`v1.1.2`) is a zero-dependency, client-side web application and compiler-inspired pipeline that translates a unified YAML-based **Policy Specification Language (PSL)** into native enforcement configurations for:
 
 - **Amazon Web Services (AWS) IAM** — Policy Version `2012-10-17` JSON documents
 - **Microsoft Azure Policy** — Policy Definition JSON documents (preserving declarative `properties.metadata.compliance` tags for ISO 27001, NIST CSF, NDPR, SOC 2, and PCI DSS)
@@ -34,16 +34,25 @@ apt-securecloud/
 │       ├── cross-layer-tests.js                  # 12 v1.1 cross-layer IAM-vs-iptables test cases (6 Pos, 6 Neg)
 │       ├── run_all_verification.html             # Unified browser/headless-Chromium regression & unit verification runner
 │       └── cross_layer_results.json              # Verified v1.1 cross-layer, regression, IAM-04 unit & E3 audit output
-└── live_validation/
-    ├── README.md                                        # Validation guide separating historical v1.0 (18/19) & v1.1 retest (19/19)
-    ├── run_live_tests.py                                # Historical v1.0 / upgraded AWS validation harness
-    ├── live_validation_results.csv                      # Verbatim v1.0 AWS sandbox log (19 assertions: 18/19 = 94.7%)
-    ├── policies/
-    │   └── policy_*.json                                # 6 historical v1.0 AWS IAM policy documents (placeholders only)
-    ├── run_live_tests_v1_1.py                           # Hardened v1.1 retest script (unique disposable key, verified cleanup, --broad-allow-baseline)
-    ├── live_validation_results_v1.1_20261226T010839Z.csv # Verbatim 26 Dec 2026 v1.1 retest CSV (19/19: 15 Simulator + 4 live-attach)
-    └── policies_v1_1/
-        └── policy_*.json                                # 6 v1.1 policy JSONs (patched ISO 8601 IAM-04 window 2026-12-26T13:00–15:00Z)
+├── live_validation/
+│   ├── README.md                                           # Guide separating v1.0 (18/19), v1.1 (19/19), & clean-role v1.2 (8/8 IAM)
+│   ├── run_live_tests.py                                   # Historical v1.0 / upgraded AWS validation harness
+│   ├── live_validation_results.csv                         # Verbatim v1.0 AWS sandbox log (19 assertions: 18/19 = 94.7%)
+│   ├── policies/                                           # 6 historical v1.0 AWS IAM policy documents (placeholders only)
+│   ├── run_live_tests_v1_1.py                              # Hardened v1.1 retest script (--broad-allow-baseline)
+│   ├── live_validation_results_v1.1_20261226T010839Z.csv   # Verbatim 26 Dec 2026 v1.1 retest CSV (19/19: 15 Simulator + 4 live-attach)
+│   ├── policies_v1_1/                                      # 6 v1.1 policy JSONs (patched ISO 8601 IAM-04 window)
+│   ├── run_clean_role_tests_v1_2.py                        # Clean-slate APT-Clean-Test-Role live-attach script (tests 2A–2D)
+│   ├── live_validation_results_v1.2_clean_role_*.csv       # Verbatim 26 Dec 2026 clean-role live-attach CSVs (8/8 IAM; 8/9 overall)
+│   └── aws_v1_2_clean_role_*record_*.json                  # Redacted metadata & verified cleanup records for clean-role runs
+└── linux_validation/
+    ├── README.md                                           # Guide for 26 Dec 2026 disposable Kali Linux VM firewall test
+    ├── run_linux_iptables_validation.sh                    # Isolated dual-namespace iptables-restore & TCP probe script
+    ├── linux_vm_validation_20261226T032452Z.log            # Verbatim Kali VM stdout (iptables v1.8.13 nf_tables)
+    ├── linux_syntax_validation_20261226T032452Z.csv        # 30/31 iptables-restore --test results (EDGE-07 IPv6 failure)
+    ├── linux_packet_probe_20261226T032452Z.csv             # 10/10 isolated-namespace live TCP packet probes (4 ACCEPT, 6 DROP)
+    ├── scenarios_manifest.json                             # Manifest of 33 scenarios from frozen v1.1.1
+    └── rules/                                              # 31 exported frozen v1.1.1 .rules files tested on Linux VM
 ```
 
 ---
@@ -108,7 +117,7 @@ Hosted client-side demonstration: [https://apt-securecloud.najeemabdulwaris234.w
 - **Affiliation:** Department of Cybersecurity, Faculty of Computing and Information Technology, Osun State University, Osogbo, Nigeria  
 - **Email:** najeemabdulwaris234@gmail.com  
 - **ORCID:** [https://orcid.org/0009-0007-4787-8645](https://orcid.org/0009-0007-4787-8645)  
-- **Archived Releases on Zenodo:** Concept DOI (all versions): [https://doi.org/10.5281/zenodo.22127826](https://doi.org/10.5281/zenodo.22127826) | `v1.1-csi-submission`: [https://doi.org/10.5281/zenodo.25640135](https://doi.org/10.5281/zenodo.25640135) | `v1.0` (`thesis-final`): [https://doi.org/10.5281/zenodo.22216663](https://doi.org/10.5281/zenodo.22216663)
+- **Archived Releases on Zenodo:** Concept DOI (all versions): [https://doi.org/10.5281/zenodo.22127826](https://doi.org/10.5281/zenodo.22127826) | `v1.1.1`: [https://doi.org/10.5281/zenodo.25645567](https://doi.org/10.5281/zenodo.25645567) | `v1.1-csi-submission`: [https://doi.org/10.5281/zenodo.25640135](https://doi.org/10.5281/zenodo.25640135) | `v1.0` (`thesis-final`): [https://doi.org/10.5281/zenodo.22216663](https://doi.org/10.5281/zenodo.22216663)
 
 ```text
 Najeem, A. O. (2026). APT SecureCloud: Cross-Domain Security Policy Translation

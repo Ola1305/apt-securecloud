@@ -2,6 +2,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+!linux_validation/*.log
 
 __pycache__/
 *.pyc

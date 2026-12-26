@@ -1,0 +1,22 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: Allow Delete Without MFA
+# ID: pol-dat-04
+# Generated: 2026-12-26T03:19:59.864Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -s 10.0.0.0/8 -d 10.0.5.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 1: allow data:delete" -j ACCEPT
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

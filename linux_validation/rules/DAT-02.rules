@@ -1,0 +1,23 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: Deny Log Modification
+# ID: pol-dat-02
+# Generated: 2026-12-26T03:19:59.862Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -d 10.0.5.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 1: deny data:write" -j DROP
+-A INPUT -d 10.0.5.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 2: deny data:delete" -j DROP
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

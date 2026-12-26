@@ -1,0 +1,270 @@
+[
+  {
+    "id": "IAM-01",
+    "category": "Identity and Access Management",
+    "description": "Read-only access to database snapshots for analyst role",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "IAM-02",
+    "category": "Identity and Access Management",
+    "description": "Administrator full access with MFA and IP restriction on staging servers",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "IAM-03",
+    "category": "Identity and Access Management",
+    "description": "Deny EC2 termination for developer role",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "IAM-04",
+    "category": "Identity and Access Management",
+    "description": "Time-bounded developer access to staging",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "IAM-05",
+    "category": "Identity and Access Management",
+    "description": "Compliance auditor read-only access to log archives with MFA",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "IAM-06",
+    "category": "Identity and Access Management",
+    "description": "Service account with data:write permission but no MFA (should trigger overpermissive)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "IAM-07",
+    "category": "Identity and Access Management",
+    "description": "Conditional delete with MFA requirement (should not trigger overpermissive)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "IAM-08",
+    "category": "Identity and Access Management",
+    "description": "Wildcard action grant (should trigger high-severity overpermissive)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "NET-01",
+    "category": "Network Access Control",
+    "description": "External service API gateway access with IP restriction",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "NET-02",
+    "category": "Network Access Control",
+    "description": "Deny all management operations on API gateway",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "NET-03",
+    "category": "Network Access Control",
+    "description": "Internal subnet communication via database replication port",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "NET-04",
+    "category": "Network Access Control",
+    "description": "Deny all external access except whitelisted IPs",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "NET-05",
+    "category": "Network Access Control",
+    "description": "Allow and deny same network operation (should trigger CONFLICT)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "DAT-01",
+    "category": "Data Access and Classification",
+    "description": "Read-only access to storage buckets for backup operator",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "DAT-02",
+    "category": "Data Access and Classification",
+    "description": "Deny modification of audit logs",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "DAT-03",
+    "category": "Data Access and Classification",
+    "description": "Allow backup write to storage with MFA",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "DAT-04",
+    "category": "Data Access and Classification",
+    "description": "Deny data:delete without MFA on log archives (should trigger overpermissive for allow+delete w/o MFA)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "XPL-01",
+    "category": "Cross-Platform Service-to-Service",
+    "description": "Cross-cloud storage replication access",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "XPL-02",
+    "category": "Cross-Platform Service-to-Service",
+    "description": "API gateway cross-cloud routing with invoke permission",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "XPL-03",
+    "category": "Cross-Platform Service-to-Service",
+    "description": "Service mesh auth with unsupported operation type (edge case \u2014 should produce output but action mapping may be null)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "CMP-01",
+    "category": "Compliance-Driven Audit",
+    "description": "SOC 2 audit trail preservation \u2014 read-only access to logs",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "CMP-02",
+    "category": "Compliance-Driven Audit",
+    "description": "NDPR data residency \u2014 restrict access to regional IPs only",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "CMP-03",
+    "category": "Compliance-Driven Audit",
+    "description": "ISO 27001 access review \u2014 full CRUD on log archives for review",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-01",
+    "category": "Edge Case",
+    "description": "Resource not in registry (unknown resource name)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-02",
+    "category": "Edge Case",
+    "description": "Empty conditions block (no IP, no MFA, no time)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-03",
+    "category": "Edge Case",
+    "description": "Malformed PSL \u2014 missing actions block entirely",
+    "expectParseFailure": true,
+    "success": false,
+    "errors": [
+      "Policy must define \"actions\" with at least one effect"
+    ]
+  },
+  {
+    "id": "EDGE-04",
+    "category": "Edge Case",
+    "description": "Unsupported operation type with no action mapping",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-05",
+    "category": "Edge Case",
+    "description": "Many rules \u2014 6 operations with mixed allow/deny to stress pairwise conflict detection",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-06",
+    "category": "Edge Case",
+    "description": "Multi-resource policy \u2014 2 resources \u00d7 3 operations: AWS should produce 3 statements (engine generates per-rule, not per-rule-per-resource)",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-07",
+    "category": "Edge Case",
+    "description": "IPv6 source IP address \u2014 iptables should use ip6tables-style -s for IPv6 CIDR",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-08",
+    "category": "Edge Case",
+    "description": "Policy with time_range condition \u2014 AWS should produce DateGreaterThan/DateLessThan",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-09",
+    "category": "Edge Case",
+    "description": "Full wildcard action \"*\" (not scoped like \"compute:*\") \u2014 should trigger overpermissive",
+    "expectParseFailure": false,
+    "success": true,
+    "errors": []
+  },
+  {
+    "id": "EDGE-10",
+    "category": "Edge Case",
+    "description": "Malformed PSL \u2014 missing subjects and resources entirely",
+    "expectParseFailure": true,
+    "success": false,
+    "errors": [
+      "Policy must define \"subjects\" and/or \"resources\""
+    ]
+  }
+]

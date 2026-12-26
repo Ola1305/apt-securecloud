@@ -1,0 +1,55 @@
+start_utc=2026-12-26T03:24:52Z
+apt_version=v1.1.1
+apt_git_commit=1e76ca03f44a00243f4e0d8d0ccf8339c29f9c30
+kernel=Linux kali 7.1.5+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 7.1.5-1kali1 (2026-07-29) x86_64 GNU/Linux
+os_release=Kali GNU/Linux Rolling
+iptables_version=iptables v1.8.13 (nf_tables)
+iptables_restore_version=iptables-restore v1.8.13 (nf_tables)
+python3_version=Python 3.14.8
+[SYNTAX] CMP-01: rc=0 valid=Yes 
+[SYNTAX] CMP-02: rc=0 valid=Yes 
+[SYNTAX] CMP-03: rc=0 valid=Yes 
+[SYNTAX] DAT-01: rc=0 valid=Yes 
+[SYNTAX] DAT-02: rc=0 valid=Yes 
+[SYNTAX] DAT-03: rc=0 valid=Yes 
+[SYNTAX] DAT-04: rc=0 valid=Yes 
+[SYNTAX] EDGE-01: rc=0 valid=Yes 
+[SYNTAX] EDGE-02: rc=0 valid=Yes 
+[SYNTAX] EDGE-04: rc=0 valid=Yes 
+[SYNTAX] EDGE-05: rc=0 valid=Yes 
+[SYNTAX] EDGE-06: rc=0 valid=Yes 
+[SYNTAX] EDGE-07: rc=2 valid=No iptables-restore v1.8.13 (nf_tables): host/network `2001:db8::' not found Error occurred at line: 16 Try `iptables-restore -h' or 'iptables-restore --help' for more information.
+[SYNTAX] EDGE-08: rc=0 valid=Yes 
+[SYNTAX] EDGE-09: rc=0 valid=Yes 
+[SYNTAX] IAM-01: rc=0 valid=Yes 
+[SYNTAX] IAM-02: rc=0 valid=Yes 
+[SYNTAX] IAM-03: rc=0 valid=Yes 
+[SYNTAX] IAM-04: rc=0 valid=Yes 
+[SYNTAX] IAM-05: rc=0 valid=Yes 
+[SYNTAX] IAM-06: rc=0 valid=Yes 
+[SYNTAX] IAM-07: rc=0 valid=Yes 
+[SYNTAX] IAM-08: rc=0 valid=Yes 
+[SYNTAX] NET-01: rc=0 valid=Yes 
+[SYNTAX] NET-02: rc=0 valid=Yes 
+[SYNTAX] NET-03: rc=0 valid=Yes 
+[SYNTAX] NET-04: rc=0 valid=Yes 
+[SYNTAX] NET-05: rc=0 valid=Yes 
+[SYNTAX] XPL-01: rc=0 valid=Yes 
+[SYNTAX] XPL-02: rc=0 valid=Yes 
+[SYNTAX] XPL-03: rc=0 valid=Yes 
+Syntax Summary: 30/31 passed iptables-restore --test
+=== Loading NET-01.rules into isolated namespace apt_fw_target ===
+[PROBE] NET-01 NET01-A1: 203.0.113.5 -> 10.0.3.10:443 | Expected=ACCEPT | Observed=ACCEPT (connected:OK) | Match=Yes
+[PROBE] NET-01 NET01-A2: 198.51.100.5 -> 10.0.3.10:443 | Expected=ACCEPT | Observed=ACCEPT (connected:OK) | Match=Yes
+[PROBE] NET-01 NET01-B1: 192.168.50.5 -> 10.0.3.10:443 | Expected=DROP | Observed=DROP (timeout) | Match=Yes
+[PROBE] NET-01 NET01-B2: 203.0.113.5 -> 10.0.3.10:8080 | Expected=DROP | Observed=DROP (timeout) | Match=Yes
+=== Loading IAM-01.rules into isolated namespace apt_fw_target ===
+[PROBE] IAM-01 IAM01-A1: 10.0.0.5 -> 10.0.1.10:3306 | Expected=ACCEPT | Observed=ACCEPT (connected:OK) | Match=Yes
+[PROBE] IAM-01 IAM01-B1: 203.0.113.5 -> 10.0.1.10:3306 | Expected=DROP | Observed=DROP (timeout) | Match=Yes
+[PROBE] IAM-01 IAM01-B2: 10.0.0.5 -> 10.0.1.10:8080 | Expected=DROP | Observed=DROP (timeout) | Match=Yes
+=== Loading DAT-01.rules into isolated namespace apt_fw_target ===
+[PROBE] DAT-01 DAT01-A1: 10.0.0.5 -> 10.0.4.10:443 | Expected=ACCEPT | Observed=ACCEPT (connected:OK) | Match=Yes
+[PROBE] DAT-01 DAT01-B1: 10.0.0.5 -> 10.0.4.10:8443 | Expected=DROP | Observed=DROP (timeout) | Match=Yes
+=== Loading DAT-02.rules into isolated namespace apt_fw_target ===
+[PROBE] DAT-02 DAT02-B1: 10.0.0.5 -> 10.0.5.10:443 | Expected=DROP | Observed=DROP (timeout) | Match=Yes
+DONE — Results saved in /tmp/apt_fw_test/results_20261226T032452Z

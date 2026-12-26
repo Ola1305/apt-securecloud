@@ -1,0 +1,3 @@
+Test ID,Scenario,Method,Action Tested,Description,Expected,Actual,AWS Response Code,Match
+2D-1,IAM-03,Live Attach (Clean Role),ec2:DescribeInstances,Allow-path read-only DescribeInstances alongside IAM-03 Deny policy,Allowed,Allowed,HTTP_200,Yes
+2D-2,IAM-03,Live Attach (Clean Role),ec2:TerminateInstances (DryRun),Explicit Deny TerminateInstances (DryRun=True on nonexistent ID) overriding companion Allow,Denied,Error (InvalidInstanceID.Malformed),InvalidInstanceID.Malformed,NO — MISMATCH

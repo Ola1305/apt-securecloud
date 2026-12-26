@@ -1,0 +1,31 @@
+# ============================================
+# APT SecureCloud — iptables Rules
+# Policy: Admin Full Access with MFA
+# ID: pol-iam-02
+# Generated: 2026-12-26T03:19:59.858Z
+# ============================================
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+
+-A INPUT -s 10.10.0.0/16 -d 10.0.2.0/24 -p tcp --dport 22 -m comment --comment "APT Rule 1: allow compute:start" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.4.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 1: allow compute:start" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.2.0/24 -p tcp --dport 22 -m comment --comment "APT Rule 2: allow compute:stop" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.4.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 2: allow compute:stop" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.2.0/24 -p tcp --dport 22 -m comment --comment "APT Rule 3: allow data:read" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.4.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 3: allow data:read" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.2.0/24 -p tcp --dport 22 -m comment --comment "APT Rule 4: allow data:write" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.4.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 4: allow data:write" -j ACCEPT
+-A INPUT -s 10.10.0.0/16 -d 10.0.2.0/24 -p tcp --dport 22 -m comment --comment "APT Rule 5: deny compute:terminate" -j DROP
+-A INPUT -s 10.10.0.0/16 -d 10.0.4.0/24 -p tcp --dport 443 -m comment --comment "APT Rule 5: deny compute:terminate" -j DROP
+
+# Default drop all other traffic
+-A INPUT -j DROP
+
+COMMIT
+# End of APT generated rules

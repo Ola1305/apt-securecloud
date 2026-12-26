@@ -3,7 +3,7 @@
  *
  * Runs all translation and conflict-detection scenarios against the real
  * TranslationPipeline.translate() method, captures actual outputs, actual
- * latency (via performance.now()), and pass/fail against independently-derived
+ * latency (via performance.now()), and pass/fail against researcher-authored
  * expected outputs.
  *
  * Usage: node test-scenarios/runner.js

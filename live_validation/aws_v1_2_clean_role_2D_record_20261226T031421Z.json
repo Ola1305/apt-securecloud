@@ -1,0 +1,50 @@
+{
+  "start_utc": "2026-12-26T03:14:21Z",
+  "end_utc": "2026-12-26T03:15:02Z",
+  "git_commit": "1e76ca03f44a00243f4e0d8d0ccf8339c29f9c30",
+  "python_version": "3.13.14",
+  "boto3_version": "1.45.8",
+  "profile": "apt-sandbox",
+  "region": "us-east-1",
+  "account": "[redacted]",
+  "bucket": "[redacted]",
+  "runner_ip": "[redacted]/32",
+  "clean_role_name": "APT-Clean-Test-Role",
+  "disposable_key": "apt-clean-20261226T031421Z-0a11974c.txt",
+  "matched": 1,
+  "total": 2,
+  "rows": [
+    [
+      "2D-1",
+      "IAM-03",
+      "Live Attach (Clean Role)",
+      "ec2:DescribeInstances",
+      "Allow-path read-only DescribeInstances alongside IAM-03 Deny policy",
+      "Allowed",
+      "Allowed",
+      "HTTP_200",
+      "Yes"
+    ],
+    [
+      "2D-2",
+      "IAM-03",
+      "Live Attach (Clean Role)",
+      "ec2:TerminateInstances (DryRun)",
+      "Explicit Deny TerminateInstances (DryRun=True on nonexistent ID) overriding companion Allow",
+      "Denied",
+      "Error (InvalidInstanceID.Malformed)",
+      "InvalidInstanceID.Malformed",
+      "NO \u2014 MISMATCH"
+    ]
+  ],
+  "cleanup": {
+    "inline_policies_deleted": [
+      "apt-clean-iam03-deny",
+      "apt-clean-iam03-companion"
+    ],
+    "clean_role_deleted_verified": true,
+    "disposable_object_deleted_verified": false,
+    "existing_testfile_untouched": true,
+    "existing_apt_test_role_untouched": true
+  }
+}

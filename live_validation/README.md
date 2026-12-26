@@ -19,6 +19,12 @@ This directory preserves **two strictly separate AWS IAM sandbox validation runs
   - **Simulator `explicitDeny` vs. stateless `Allow *`:** 6/6 (100.0%; CI 54.1–100.0%)
   - **Strictly informative subset (5 Allow + 6 Simulator `explicitDeny`):** 11/11 (100.0%; CI 71.5–100.0%)
 
+## 3. Clean-Slate AWS Live-Attach Follow-Up (26 December 2026 — Fresh `APT-Clean-Test-Role`)
+
+- **Script:** `run_clean_role_tests_v1_2.py` (portable relative paths; provisions brand-new `APT-Clean-Test-Role` with 0 prior policies and deletes it afterward, verified `NoSuchEntity`)
+- **Recorded results:** `live_validation_results_v1.2_clean_role_20261226T030633Z.csv` & `aws_v1_2_clean_role_record_20261226T030633Z.json` (plus targeted 2D rerun `..._2D_20261226T031421Z.csv`/`.json`)
+- **Outcome:** **8/8 IAM-evaluated live assertions matched (100.0%; exact 95% CI: 63.1–100.0%)** (`8/9 = 88.9%` overall, CI `51.8–99.7%`): `IAM-04` live attach (`4/4`: exact `10.0.0.0/8` denied public IP; runner `/32` IP substituted for live 2-min UTC window allow/deny/expiry), `DAT-02` Allow-path + explicit-Deny override (`3/3`), `IAM-03` read-only `ec2:DescribeInstances` (`1/1`), while `2D-2` (`ec2:TerminateInstances(DryRun=True)` on synthetic all-zero IDs) returned `InvalidInstanceID.Malformed` prior to IAM evaluation.
+
 ## Reproducing in an Isolated AWS Sandbox Only
 
 > **WARNING:** Never run against a production AWS account. Use only a dedicated disposable sandbox account with `APT-Test-Role` and a disposable `apt-test*` S3 bucket containing a synthetic `testfile.txt`.
