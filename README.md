@@ -1,6 +1,6 @@
 # APT SecureCloud — Cross-Domain Security Policy Translation for Hybrid Cloud Environments
 
-**APT SecureCloud** (`v1.1`) is a zero-dependency, client-side web application and compiler-inspired pipeline that translates a unified YAML-based **Policy Specification Language (PSL)** into native enforcement configurations for:
+**APT SecureCloud** (`v1.1.1`) is a zero-dependency, client-side web application and compiler-inspired pipeline that translates a unified YAML-based **Policy Specification Language (PSL)** into native enforcement configurations for:
 
 - **Amazon Web Services (AWS) IAM** — Policy Version `2012-10-17` JSON documents
 - **Microsoft Azure Policy** — Policy Definition JSON documents (preserving declarative `properties.metadata.compliance` tags for ISO 27001, NIST CSF, NDPR, SOC 2, and PCI DSS)
@@ -35,10 +35,15 @@ apt-securecloud/
 │       ├── run_all_verification.html             # Unified browser/headless-Chromium regression & unit verification runner
 │       └── cross_layer_results.json              # Verified v1.1 cross-layer, regression, IAM-04 unit & E3 audit output
 └── live_validation/
-    ├── run_live_tests.py                         # Scrubbed AWS Policy Simulator & Live Attach harness (--broad-allow-baseline)
-    ├── live_validation_results.csv               # Verbatim v1.0 AWS sandbox log (19 assertions: 18/19 = 94.7%)
-    └── policies/
-        └── policy_*.json                         # 6 generated AWS IAM policy documents (placeholders only; no bucket/account IDs)
+    ├── README.md                                        # Validation guide separating historical v1.0 (18/19) & v1.1 retest (19/19)
+    ├── run_live_tests.py                                # Historical v1.0 / upgraded AWS validation harness
+    ├── live_validation_results.csv                      # Verbatim v1.0 AWS sandbox log (19 assertions: 18/19 = 94.7%)
+    ├── policies/
+    │   └── policy_*.json                                # 6 historical v1.0 AWS IAM policy documents (placeholders only)
+    ├── run_live_tests_v1_1.py                           # Hardened v1.1 retest script (unique disposable key, verified cleanup, --broad-allow-baseline)
+    ├── live_validation_results_v1.1_20261226T010839Z.csv # Verbatim 26 Dec 2026 v1.1 retest CSV (19/19: 15 Simulator + 4 live-attach)
+    └── policies_v1_1/
+        └── policy_*.json                                # 6 v1.1 policy JSONs (patched ISO 8601 IAM-04 window 2026-12-26T13:00–15:00Z)
 ```
 
 ---
@@ -75,17 +80,19 @@ Open `tests/cross_layer/run_all_verification.html` in Chromium/Chrome (or run in
 - Local `IAM-04` ISO 8601 serialisation unit test: `iso8601RegexPass: true`
 - Direct `ConflictDetector.detect` audit of Scenario E3 (`pol-ext-003b.yaml`)
 
-### 4. Tier 3 AWS Live-Deployment Validation (Isolated Sandbox Only)
-**Warning:** Run exclusively against an isolated, disposable AWS free-tier sandbox account (never a production account).
+### 4. Tier 3 AWS Sandbox Semantic Validation (Isolated Sandbox Only)
+**Warning:** Run exclusively against an isolated, disposable AWS free-tier sandbox account (never a production account). See [`live_validation/README.md`](live_validation/README.md) for full details separating historical v1.0 from the 26 December 2026 hardened v1.1 retest:
 ```bash
 pip install boto3
-python live_validation/run_live_tests.py \
+python live_validation/run_live_tests_v1_1.py \
   --profile <sandbox-profile> \
   --account-id <SANDBOX_ACCOUNT_ID> \
   --bucket <disposable-s3-bucket> \
   --broad-allow-baseline
 ```
-The `--broad-allow-baseline` option supplies an `Allow *` baseline strictly inside stateless `simulate_custom_policy` (`PolicyInputList`) dry-run calls (never attached to a live IAM role) so `explicitDeny` is unambiguously distinguished from `implicitDeny`. Historical v1.0 sandbox observations (`18/19 = 94.7%`; `4/5` Allow = `80.0%`) are preserved verbatim in `live_validation/live_validation_results.csv`.
+The `--broad-allow-baseline` option supplies an `Allow *` baseline strictly inside stateless `simulate_custom_policy` (`PolicyInputList`) dry-run calls (never attached to a live IAM role) so `explicitDeny` is unambiguously distinguished from `implicitDeny`.
+- **Historical v1.0 (pre-fix, unaltered):** `live_validation/live_validation_results.csv` — `18/19` (`94.7%`; `4/5` Allow = `80.0%`; `15` Simulator + `4` live-attach).
+- **Hardened v1.1 retest (26 Dec 2026, separate run):** `live_validation/live_validation_results_v1.1_20261226T010839Z.csv` — `19/19` (`100.0%`; `15` Simulator—including `IAM-04` tested in the Simulator only—and `4` live-attach; `5/5` Allow; `6/6` Simulator `explicitDeny` vs. stateless `Allow *`).
 
 ---
 
@@ -101,7 +108,7 @@ Hosted client-side demonstration: [https://apt-securecloud.najeemabdulwaris234.w
 - **Affiliation:** Department of Cybersecurity, Faculty of Computing and Information Technology, Osun State University, Osogbo, Nigeria  
 - **Email:** najeemabdulwaris234@gmail.com  
 - **ORCID:** [https://orcid.org/0009-0007-4787-8645](https://orcid.org/0009-0007-4787-8645)  
-- **Archived v1.0 Release (`thesis-final`) on Zenodo:** [https://doi.org/10.5281/zenodo.22216663](https://doi.org/10.5281/zenodo.22216663)
+- **Archived Releases on Zenodo:** Concept DOI (all versions): [https://doi.org/10.5281/zenodo.22127826](https://doi.org/10.5281/zenodo.22127826) | `v1.1-csi-submission`: [https://doi.org/10.5281/zenodo.25640135](https://doi.org/10.5281/zenodo.25640135) | `v1.0` (`thesis-final`): [https://doi.org/10.5281/zenodo.22216663](https://doi.org/10.5281/zenodo.22216663)
 
 ```text
 Najeem, A. O. (2026). APT SecureCloud: Cross-Domain Security Policy Translation

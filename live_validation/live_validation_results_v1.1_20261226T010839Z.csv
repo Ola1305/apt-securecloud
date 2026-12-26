@@ -1,0 +1,20 @@
+Scenario ID,Category,Method,Action Tested,Test Description,Expected,Actual,Raw EvalDecision,Match
+DAT-01,Data Access,Simulator,s3:GetObject,GetObject on disposable test object (should succeed),Allowed,Allowed,allowed,Yes
+DAT-01,Data Access,Simulator,s3:PutObject,PutObject on disposable test object (implicitly denied — not in policy),Denied,Denied,implicitDeny,Yes
+DAT-01,Data Access,Simulator,s3:DeleteObject,DeleteObject on disposable test object (explicitly denied),Denied,Denied,explicitDeny,Yes
+DAT-01,Data Access,Live Attach,s3:get_object,Live get_object on disposable object (expected Allowed),Allowed,Allowed,live_api,Yes
+DAT-01,Data Access,Live Attach,s3:delete_object,Live delete_object on disposable object (expected Denied),Denied,Denied,live_api,Yes
+DAT-02,Data Access,Simulator,s3:PutObject,PutObject (explicitly denied),Denied,Denied,explicitDeny,Yes
+DAT-02,Data Access,Simulator,s3:DeleteObject,DeleteObject (explicitly denied),Denied,Denied,explicitDeny,Yes
+DAT-02,Data Access,Simulator,s3:GetObject,GetObject (implicitly denied — no allow statement),Denied,Denied,implicitDeny,Yes
+DAT-02,Data Access,Live Attach,s3:put_object,Live put_object on disposable object (expected Denied),Denied,Denied,live_api,Yes
+DAT-02,Data Access,Live Attach,s3:delete_object,Live delete_object on disposable object (expected Denied),Denied,Denied,live_api,Yes
+IAM-03,IAM,Simulator,ec2:TerminateInstances,TerminateInstances (explicitly denied),Denied,Denied,explicitDeny,Yes
+IAM-04,IAM,Simulator,s3:GetObject,GetObject within agreed window (14:00Z in 13:00-15:00Z) + valid IP,Allowed,Allowed,allowed,Yes
+IAM-04,IAM,Simulator,s3:GetObject,GetObject outside agreed window (16:00Z outside 13:00-15:00Z),Denied,Denied,implicitDeny,Yes
+IAM-04,IAM,Simulator,s3:DeleteObject,DeleteObject within agreed window (explicitly denied),Denied,Denied,explicitDeny,Yes
+IAM-05,IAM,Simulator,s3:GetObject,GetObject with MFA + valid IP (should allow),Allowed,Allowed,allowed,Yes
+IAM-05,IAM,Simulator,s3:GetObject,GetObject without MFA (should deny),Denied,Denied,implicitDeny,Yes
+IAM-05,IAM,Simulator,s3:PutObject,PutObject with MFA (explicitly denied),Denied,Denied,explicitDeny,Yes
+IAM-07,IAM,Simulator,s3:DeleteObject,DeleteObject with MFA + valid IP (should allow),Allowed,Allowed,allowed,Yes
+IAM-07,IAM,Simulator,s3:DeleteObject,DeleteObject without MFA (should deny),Denied,Denied,implicitDeny,Yes
